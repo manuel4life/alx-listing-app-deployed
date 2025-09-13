@@ -1,0 +1,84 @@
+export interface CardProps {
+  title?: string;
+  description?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+
+export interface ButtonProps {
+  label?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  className?: string;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+export interface Property {
+  id: number;
+  name: string;
+  address: {
+    state: string;
+    city: string;
+    country: string;
+  };
+  rating: number;
+  category: string | string[];
+  price: number;
+  offers: {
+    bed: string;
+    shower: string;
+    occupants: string;
+  };
+  image: string;
+  discount: string;
+  reviewCount?: number;
+  description?: string;
+  amenities?: string[];
+  images?: string[];
+}
+
+
+export interface AccommodationType {
+  id: string;
+  name: string;
+  icon: React.ReactNode;
+}
+
+export interface PropertyCardProps {
+  property: Property;
+}
+
+export interface PillProps {
+  label: string;
+  isActive: boolean;
+  onClick: () => void;
+}
+
+export interface PropertyDescProps extends Property {
+  id: number;
+  reviewCount: number;
+  description: string;
+  amenities: string[];
+  images: string[];
+}
+
+export interface PropertyDetailProps {
+  property: PropertyDescProps;
+}
+
+export interface ReviewProps {
+  id: number;
+  name: string;
+  avatar: string;
+  rating: string;
+  comment: string;
+  date: string;
+  yearsOnPlatform: string;
+  tripType: string;
+}
+
+interface ReviewSectionProps {
+  propertyId: string;
+/* Removed duplicate Property interface. */ rating: number;
+  name: string;
+}
